@@ -30,6 +30,16 @@ import { StructuredSource } from "structured-source";
 import type { Element, RootContent } from "hast";
 import { nodeTypes, tagNameToType } from "./mapping.js";
 
+function getTextContent(node: Element["children"][number]): string {
+    if (node.type === "text") {
+        return node.value;
+    }
+    if (node.type === "element") {
+        return node.children.map(getTextContent).join("");
+    }
+    return "";
+}
+
 function mapNodeType(node: RootContent, parent: TraverseContext | undefined) {
     if (parent) {
         const parentNode = parent.parent?.node;
@@ -93,7 +103,14 @@ export function parse(html: string, options?: ParseOptions) {
             }
             // avoid conflict <input type="text" />
             // AST node has type and position
-            if (node.type) {
+            if (node.type === "element" && node.tagName === "code") {
+                const inPre = this.parents.some(ancestor => ancestor.node?.tagName === "pre");
+                node.type = inPre ? "CodeBlock" : tagNameToType.code;
+                // Code nodes are leaves. Keep highlighted text in value and skip the HTML subtree.
+                node.value = node.children.map(getTextContent).join("");
+                delete node.children;
+                this.block();
+            } else if (node.type) {
                 // case: element => Html or ...
                 node.type = mapNodeType(node, this.parent);
             } else {
