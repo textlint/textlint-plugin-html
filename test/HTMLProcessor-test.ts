@@ -122,6 +122,23 @@ describe("HTMLProcessor-test", function () {
         it("should return a valid AST for an empty document", function () {
             testTxtAST(parse(""));
         });
+        it("should give the range of the whole source to a document of whitespace", function () {
+            const source = " \n\t ";
+            const ast = parse(source);
+
+            assert.strictEqual(ast.raw, source);
+            assert.deepStrictEqual(ast.range, [0, source.length]);
+            assert.deepStrictEqual(ast.loc.end, { line: 2, column: 2 });
+            testTxtAST(ast);
+        });
+        it("should give each node in a template its own range", function () {
+            const ast = parse("<body><template><p>one</p><p>two</p></template></body>");
+            const [template] = getBodyNode(ast).children;
+            const paragraphs = template.content.children;
+
+            assert.deepStrictEqual(paragraphs.map((node: any) => node.raw), ["<p>one</p>", "<p>two</p>"]);
+            assert.deepStrictEqual(paragraphs.map((node: any) => node.children[0].raw), ["one", "two"]);
+        });
     });
     describe("HTMLPlugin", function () {
         context("when target file is a HTML", function () {

@@ -110,7 +110,7 @@ type Span = { start: Point; end: Point };
  *   Its span is the span of its children. It is empty if there are no children.
  * - The text after `</body>` is a child of `<body>`, but it is outside of the position of `<body>`.
  */
-function collectSpans(root: Root): Map<Root | RootContent, Span> {
+function collectSpans(root: Root, sourceSpan: Span): Map<Root | RootContent, Span> {
     const spans = new Map<Root | RootContent, Span>();
     const visit = (node: Root | RootContent, previousEnd: Point): Span => {
         const position = node.position as Span | undefined;
@@ -129,11 +129,17 @@ function collectSpans(root: Root): Map<Root | RootContent, Span> {
                 }
             }
         }
+        if ("content" in node && node.content) {
+            // The nodes in `<template>` are not in `children`
+            visit(node.content, start ?? previousEnd);
+        }
         const span = { start: start ?? previousEnd, end: end ?? previousEnd };
         spans.set(node, span);
         return span;
     };
-    visit(root, { line: 1, column: 1, offset: 0 });
+    visit(root, sourceSpan.start);
+    // The parser does not give a position to the root if the document has only whitespace
+    spans.set(root, sourceSpan);
     return spans;
 }
 
@@ -145,8 +151,12 @@ export function parse(html: string, options?: ParseOptions) {
     const isDebug = process.env.DEBUG?.startsWith("textlint:html") ?? options?.debug ?? false;
     const parseHtml = unified().use(rehypeParse)
     const ast = parseHtml.parse(html);
-    const spans = collectSpans(ast);
     const src = new StructuredSource(html);
+    const sourceEnd = src.indexToPosition(html.length);
+    const spans = collectSpans(ast, {
+        start: { line: 1, column: 1, offset: 0 },
+        end: { line: sourceEnd.line, column: sourceEnd.column + 1, offset: html.length }
+    });
     // `data` of the root and `properties` of an element can have `type`, but they are not nodes.
     // They have the span of the nearest node.
     const getNearestSpan = (context: TraverseContext | undefined): Span | undefined => {
