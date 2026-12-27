@@ -7,7 +7,7 @@ export const tagNameToType = {
     "li": "ListItem",
     "q": "BlockQuote",
     "blockquote": "BlockQuote",
-    "code": "CodeBlock",
+    "code": "Code",
     "hr": "horizontalRule",
     "br": "break",
     "em": "Emphasis",

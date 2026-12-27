@@ -52,9 +52,73 @@ describe("HTMLProcessor-test", function () {
 
             testMap(tagNameToType);
         });
+        it("should collect highlighted inline code into a Code text node", function () {
+            const raw = "<code><span>width</span> &lt; <!-- comment -->100</code>";
+            const prefix = "<p>Check whether ";
+            const [paragraph] = getBodyNode(parse(`${prefix}${raw}.</p>`)).children;
+            const code = paragraph.children[1];
+
+            assert.strictEqual(code.type, "Code");
+            assert.strictEqual(code.value, "width < 100");
+            assert.strictEqual(code.raw, raw);
+            assert.deepStrictEqual(code.range, [prefix.length, prefix.length + raw.length]);
+            assert(!("children" in code));
+        });
+        it("should collect nested code in pre and preserve the surrounding text", function () {
+            const label = "Command: ";
+            const prefix = `<pre>${label}<span>`;
+            const raw = "<code>echo &quot;ready&quot;\necho done</code>";
+            const [pre] = getBodyNode(parse(`${prefix}${raw}</span></pre>`)).children;
+            const [text, span] = pre.children;
+            const [code] = span.children;
+
+            assert.strictEqual(text.type, "Str");
+            assert.strictEqual(text.value, label);
+            assert.strictEqual(code.type, "CodeBlock");
+            assert.strictEqual(code.value, 'echo "ready"\necho done');
+            assert.strictEqual(code.raw, raw);
+            assert.deepStrictEqual(code.range, [prefix.length, prefix.length + raw.length]);
+            assert(!("children" in code));
+        });
+        it("should preserve preformatted text without code", function () {
+            const formattedText = "Property  Value\nheight    auto";
+            const [pre] = getBodyNode(parse(`<pre>${formattedText}</pre>`)).children;
+            const [text] = pre.children;
+
+            assert.strictEqual(pre.type, "pre");
+            assert.strictEqual(text.type, "Str");
+            assert.strictEqual(text.value, formattedText);
+        });
     });
     describe("HTMLPlugin", function () {
         context("when target file is a HTML", function () {
+            it("should report block and inline code through their respective rule handlers", async function () {
+                const blockPrefix = "<pre>";
+                const block = "<code>height: auto;</code>";
+                const inlinePrefix = `${blockPrefix}${block}</pre><p>Set the height to `;
+                const inline = "<code>auto</code>";
+                const source = `${inlinePrefix}${inline}.</p>`;
+                const result = await new TextlintKernel().lintText(source, {
+                    ext: ".html",
+                    plugins: [{ pluginId: "html", plugin: HTMLPlugin }],
+                    rules: [{
+                        ruleId: "report-code",
+                        rule: ({ Syntax, getSource, report, RuleError }) => ({
+                            [Syntax.CodeBlock](node) {
+                                report(node, new RuleError(`CodeBlock: ${getSource(node)}`));
+                            },
+                            [Syntax.Code](node) {
+                                report(node, new RuleError(`Code: ${getSource(node)}`));
+                            }
+                        })
+                    }]
+                });
+
+                assert.deepStrictEqual(result.messages.map(({ index, message }) => [index, message]), [
+                    [blockPrefix.length, `CodeBlock: ${block}`],
+                    [inlinePrefix.length, `Code: ${inline}`]
+                ]);
+            });
             it("should report error", async function () {
                 const textlint = new TextlintKernel()
                 const plugin = {

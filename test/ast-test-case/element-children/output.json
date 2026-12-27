@@ -230,42 +230,9 @@
                                     "raw": ", and "
                                 },
                                 {
-                                    "type": "CodeBlock",
+                                    "type": "Code",
                                     "tagName": "code",
                                     "properties": {},
-                                    "children": [
-                                        {
-                                            "type": "Str",
-                                            "value": "code",
-                                            "position": {
-                                                "start": {
-                                                    "line": 1,
-                                                    "column": 60,
-                                                    "offset": 59
-                                                },
-                                                "end": {
-                                                    "line": 1,
-                                                    "column": 64,
-                                                    "offset": 63
-                                                }
-                                            },
-                                            "loc": {
-                                                "start": {
-                                                    "line": 1,
-                                                    "column": 59
-                                                },
-                                                "end": {
-                                                    "line": 1,
-                                                    "column": 63
-                                                }
-                                            },
-                                            "range": [
-                                                59,
-                                                63
-                                            ],
-                                            "raw": "code"
-                                        }
-                                    ],
                                     "position": {
                                         "start": {
                                             "line": 1,
@@ -292,7 +259,8 @@
                                         53,
                                         70
                                     ],
-                                    "raw": "<code>code</code>"
+                                    "raw": "<code>code</code>",
+                                    "value": "code"
                                 },
                                 {
                                     "type": "Str",

@@ -745,7 +745,7 @@
                             "raw": "\n\n"
                         },
                         {
-                            "type": "CodeBlock",
+                            "type": "Code",
                             "tagName": "code",
                             "properties": {
                                 "className": [
@@ -753,7 +753,6 @@
                                     "bar"
                                 ]
                             },
-                            "children": [],
                             "position": {
                                 "start": {
                                     "line": 23,
@@ -780,7 +779,8 @@
                                 286,
                                 324
                             ],
-                            "raw": "<code class=\"language-foo bar\"></code>"
+                            "raw": "<code class=\"language-foo bar\"></code>",
+                            "value": ""
                         },
                         {
                             "type": "Str",
@@ -814,12 +814,11 @@
                             "raw": "\n\n"
                         },
                         {
-                            "type": "CodeBlock",
+                            "type": "Code",
                             "tagName": "code",
                             "properties": {
                                 "className": []
                             },
-                            "children": [],
                             "position": {
                                 "start": {
                                     "line": 25,
@@ -846,7 +845,8 @@
                                 326,
                                 348
                             ],
-                            "raw": "<code class=\"\"></code>"
+                            "raw": "<code class=\"\"></code>",
+                            "value": ""
                         },
                         {
                             "type": "Str",
@@ -880,12 +880,11 @@
                             "raw": "\n\n"
                         },
                         {
-                            "type": "CodeBlock",
+                            "type": "Code",
                             "tagName": "code",
                             "properties": {
                                 "className": []
                             },
-                            "children": [],
                             "position": {
                                 "start": {
                                     "line": 27,
@@ -912,7 +911,8 @@
                                 350,
                                 369
                             ],
-                            "raw": "<code class></code>"
+                            "raw": "<code class></code>",
+                            "value": ""
                         },
                         {
                             "type": "Str",
@@ -946,12 +946,11 @@
                             "raw": "\n\n"
                         },
                         {
-                            "type": "CodeBlock",
+                            "type": "Code",
                             "tagName": "code",
                             "properties": {
                                 "className": []
                             },
-                            "children": [],
                             "position": {
                                 "start": {
                                     "line": 29,
@@ -978,7 +977,8 @@
                                 371,
                                 394
                             ],
-                            "raw": "<code class=\" \"></code>"
+                            "raw": "<code class=\" \"></code>",
+                            "value": ""
                         },
                         {
                             "type": "Str",
