@@ -922,9 +922,9 @@
                             "offset": 100
                         },
                         "end": {
-                            "line": 16,
-                            "column": 1,
-                            "offset": 195
+                            "line": 14,
+                            "column": 8,
+                            "offset": 186
                         }
                     },
                     "loc": {
@@ -951,9 +951,9 @@
                     "offset": 16
                 },
                 "end": {
-                    "line": 16,
-                    "column": 1,
-                    "offset": 195
+                    "line": 15,
+                    "column": 8,
+                    "offset": 194
                 }
             },
             "loc": {

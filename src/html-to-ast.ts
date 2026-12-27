@@ -27,7 +27,8 @@ import { unified } from 'unified'
 import rehypeParse from 'rehype-parse'
 import { forEach, type TraverseContext } from "neotraverse";
 import { StructuredSource } from "structured-source";
-import type { Element, RootContent } from "hast";
+import type { Element, Root, RootContent } from "hast";
+import type { Point } from "unist";
 import { nodeTypes, tagNameToType } from "./mapping.js";
 
 function getTextContent(node: Element["children"][number]): string {
@@ -98,6 +99,44 @@ type ConvertingNode<T> = T extends TxtNodeFromHtml
     : never;
 type MappedNode = ConvertingNode<TxtNodeFromHtml>;
 
+type Span = { start: Point; end: Point };
+
+/**
+ * Collect the span of each node in the source.
+ * A span always includes the spans of the children, because TxtAST requires a child to be inside of its parent.
+ *
+ * The position from the parser is not enough:
+ * - An element without a tag in the source, such as an omitted `<tbody>`, has no position.
+ *   Its span is the span of its children. It is empty if there are no children.
+ * - The text after `</body>` is a child of `<body>`, but it is outside of the position of `<body>`.
+ */
+function collectSpans(root: Root): Map<Root | RootContent, Span> {
+    const spans = new Map<Root | RootContent, Span>();
+    const visit = (node: Root | RootContent, previousEnd: Point): Span => {
+        const position = node.position as Span | undefined;
+        let start = position?.start;
+        let end = position?.end;
+        if ("children" in node) {
+            let cursor = start ?? previousEnd;
+            for (const child of node.children) {
+                const childSpan = visit(child, cursor);
+                cursor = childSpan.end;
+                if (!start || childSpan.start.offset! < start.offset!) {
+                    start = childSpan.start;
+                }
+                if (!end || childSpan.end.offset! > end.offset!) {
+                    end = childSpan.end;
+                }
+            }
+        }
+        const span = { start: start ?? previousEnd, end: end ?? previousEnd };
+        spans.set(node, span);
+        return span;
+    };
+    visit(root, { line: 1, column: 1, offset: 0 });
+    return spans;
+}
+
 export type ParseOptions = {
     debug: boolean;
 }
@@ -106,16 +145,16 @@ export function parse(html: string, options?: ParseOptions) {
     const isDebug = process.env.DEBUG?.startsWith("textlint:html") ?? options?.debug ?? false;
     const parseHtml = unified().use(rehypeParse)
     const ast = parseHtml.parse(html);
+    const spans = collectSpans(ast);
     const src = new StructuredSource(html);
-    const getNearParentWithPosition = (context: TraverseContext): Element | undefined => {
-        if ("position" in context.node) {
-            return context.node;
+    // `data` of the root and `properties` of an element can have `type`, but they are not nodes.
+    // They have the span of the nearest node.
+    const getNearestSpan = (context: TraverseContext | undefined): Span | undefined => {
+        if (!context) {
+            return;
         }
-        if (context.parent) {
-            return getNearParentWithPosition(context.parent);
-        }
-        return;
-    }
+        return spans.get(context.node) ?? getNearestSpan(context.parent);
+    };
     forEach(ast, (context, node) => {
         if (typeof node === "object" && !Array.isArray(node)) {
             // it is not leaf node
@@ -147,35 +186,16 @@ export function parse(html: string, options?: ParseOptions) {
                 node.type = "unknown" as const;
             }
             // map `range`, `loc` and `raw` to node
-            if (typeof node.position === "object") {
-                const position = node.position;
+            const span = getNearestSpan(context);
+            if (span) {
                 // TxtNode's line start with 1
                 // TxtNode's column start with 0
-                const positionCompensated = {
-                    start: { line: position.start.line, column: position.start.column - 1 },
-                    end: { line: position.end.line, column: position.end.column - 1 }
+                const loc = {
+                    start: { line: span.start.line, column: span.start.column - 1 },
+                    end: { line: span.end.line, column: span.end.column - 1 }
                 } as const;
-                const range = src.locationToRange(positionCompensated);
-                node.loc = positionCompensated;
-                node.range = range;
-                node.raw = html.slice(range[0], range[1]);
-            } else if (context.parent?.node) {
-                const parentNode = getNearParentWithPosition(context.parent);
-                if (!parentNode) {
-                    return;
-                }
-                const position = parentNode.position;
-                if (!position) {
-                    return;
-                }
-                // TxtNode's line start with 1
-                // TxtNode's column start with 0
-                const positionCompensated = {
-                    start: { line: position.start.line, column: position.start.column - 1 },
-                    end: { line: position.end.line, column: position.end.column - 1 }
-                } as const;
-                const range = src.locationToRange(positionCompensated);
-                node.loc = positionCompensated;
+                const range = src.locationToRange(loc);
+                node.loc = loc;
                 node.range = range;
                 node.raw = html.slice(range[0], range[1]);
             }

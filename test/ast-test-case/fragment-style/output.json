@@ -131,7 +131,7 @@
                     "children": [],
                     "loc": {
                         "start": {
-                            "line": 1,
+                            "line": 2,
                             "column": 0
                         },
                         "end": {
@@ -140,10 +140,10 @@
                         }
                     },
                     "range": [
-                        0,
+                        32,
                         32
                     ],
-                    "raw": "<script> const a = 1; </script>\n"
+                    "raw": ""
                 }
             ],
             "loc": {

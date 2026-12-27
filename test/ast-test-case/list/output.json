@@ -17,15 +17,15 @@
                             "column": 0
                         },
                         "end": {
-                            "line": 9,
+                            "line": 1,
                             "column": 0
                         }
                     },
                     "range": [
                         0,
-                        116
+                        0
                     ],
-                    "raw": "<ul>\n  <li>first item</li>\n  <li>second item</li>\n</ul>\n<ol>\n  <li># first item</li>\n  <li># second item</li>\n</ol>\n"
+                    "raw": ""
                 },
                 {
                     "type": "body",

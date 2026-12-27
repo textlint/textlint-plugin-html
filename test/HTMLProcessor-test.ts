@@ -4,6 +4,7 @@ import assert from "assert";
 import HTMLPlugin from "../src/index.js"
 import { parse } from "../src/html-to-ast.js";
 import { tagNameToType } from "../src/mapping.js";
+import { test as testTxtAST } from "@textlint/ast-tester";
 import { TextlintKernel } from "@textlint/kernel"
 import path from "path";
 import { moduleInterop } from "@textlint/module-interop";
@@ -88,6 +89,38 @@ describe("HTMLProcessor-test", function () {
             assert.strictEqual(pre.type, "pre");
             assert.strictEqual(text.type, "Str");
             assert.strictEqual(text.value, formattedText);
+        });
+        it("should give an omitted tbody the range of its rows", function () {
+            const row = "<tr><td>cell</td></tr>";
+            const prefix = "<table>\n";
+            const ast = parse(`${prefix}${row}\n</table>`);
+            const [table] = getBodyNode(ast).children;
+            const [text, tbody] = table.children;
+
+            assert.deepStrictEqual(text.range, ["<table>".length, prefix.length]);
+            assert.strictEqual(tbody.type, "tbody");
+            assert.strictEqual(tbody.raw, `${row}\n`);
+            assert.deepStrictEqual(tbody.range, [prefix.length, prefix.length + row.length + 1]);
+            testTxtAST(ast);
+        });
+        it("should include the text after the closing tag in the range of body", function () {
+            const ast = parse("<html><head></head><body><p>text</p></body>\n</html>\n");
+            const body = getBodyNode(ast);
+
+            assert.strictEqual(body.raw, "<body><p>text</p></body>\n</html>\n");
+            testTxtAST(ast);
+        });
+        it("should give an empty range to an omitted element without children", function () {
+            const ast = parse("<!doctype html><p>text</p>");
+            const html = ast.children[1] as any;
+            const [head, body] = html.children;
+
+            assert.deepStrictEqual(head.range, [15, 15]);
+            assert.strictEqual(body.raw, "<p>text</p>");
+            testTxtAST(ast);
+        });
+        it("should return a valid AST for an empty document", function () {
+            testTxtAST(parse(""));
         });
     });
     describe("HTMLPlugin", function () {

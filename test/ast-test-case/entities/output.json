@@ -17,15 +17,15 @@
                             "column": 0
                         },
                         "end": {
-                            "line": 3,
+                            "line": 1,
                             "column": 0
                         }
                     },
                     "range": [
                         0,
-                        67
+                        0
                     ],
-                    "raw": "&copy &amp; baz. AT&T.\nalpha &lt; bravo &apos; charlie &gt; delta.\n"
+                    "raw": ""
                 },
                 {
                     "type": "body",

@@ -45,18 +45,18 @@
                     "loc": {
                         "start": {
                             "line": 1,
-                            "column": 0
+                            "column": 16
                         },
                         "end": {
-                            "line": 3,
-                            "column": 0
+                            "line": 1,
+                            "column": 16
                         }
                     },
                     "range": [
-                        0,
-                        22
+                        16,
+                        16
                     ],
-                    "raw": "<!-- comment -->\ntest\n"
+                    "raw": ""
                 },
                 {
                     "type": "body",
@@ -97,7 +97,7 @@
                     ],
                     "loc": {
                         "start": {
-                            "line": 1,
+                            "line": 2,
                             "column": 0
                         },
                         "end": {
@@ -106,16 +106,16 @@
                         }
                     },
                     "range": [
-                        0,
+                        17,
                         22
                     ],
-                    "raw": "<!-- comment -->\ntest\n"
+                    "raw": "test\n"
                 }
             ],
             "loc": {
                 "start": {
                     "line": 1,
-                    "column": 0
+                    "column": 16
                 },
                 "end": {
                     "line": 3,
@@ -123,10 +123,10 @@
                 }
             },
             "range": [
-                0,
+                16,
                 22
             ],
-            "raw": "<!-- comment -->\ntest\n"
+            "raw": "\ntest\n"
         }
     ],
     "data": {

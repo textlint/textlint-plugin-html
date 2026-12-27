@@ -168,19 +168,19 @@
                     "children": [],
                     "loc": {
                         "start": {
-                            "line": 1,
-                            "column": 0
+                            "line": 5,
+                            "column": 22
                         },
                         "end": {
-                            "line": 13,
-                            "column": 0
+                            "line": 5,
+                            "column": 22
                         }
                     },
                     "range": [
-                        0,
-                        223
+                        77,
+                        77
                     ],
-                    "raw": "<!--Alpha--> <!--bravo-->\n\n<!--charlie--><!--delta-->\n\n<!--echo -- foxtrot-->\n\nValid: <!--My favourite operators are > and <!-->\n\nInvalid: <!-->.\nInvalid: <!--->.\nInvalid: <!--alpha<!--bravo-->.\nInvalid: <!--charlie<!--->.\n"
+                    "raw": ""
                 },
                 {
                     "type": "body",
@@ -531,7 +531,7 @@
                     ],
                     "loc": {
                         "start": {
-                            "line": 1,
+                            "line": 7,
                             "column": 0
                         },
                         "end": {
@@ -540,16 +540,16 @@
                         }
                     },
                     "range": [
-                        0,
+                        79,
                         223
                     ],
-                    "raw": "<!--Alpha--> <!--bravo-->\n\n<!--charlie--><!--delta-->\n\n<!--echo -- foxtrot-->\n\nValid: <!--My favourite operators are > and <!-->\n\nInvalid: <!-->.\nInvalid: <!--->.\nInvalid: <!--alpha<!--bravo-->.\nInvalid: <!--charlie<!--->.\n"
+                    "raw": "Valid: <!--My favourite operators are > and <!-->\n\nInvalid: <!-->.\nInvalid: <!--->.\nInvalid: <!--alpha<!--bravo-->.\nInvalid: <!--charlie<!--->.\n"
                 }
             ],
             "loc": {
                 "start": {
-                    "line": 1,
-                    "column": 0
+                    "line": 5,
+                    "column": 22
                 },
                 "end": {
                     "line": 13,
@@ -557,10 +557,10 @@
                 }
             },
             "range": [
-                0,
+                77,
                 223
             ],
-            "raw": "<!--Alpha--> <!--bravo-->\n\n<!--charlie--><!--delta-->\n\n<!--echo -- foxtrot-->\n\nValid: <!--My favourite operators are > and <!-->\n\nInvalid: <!-->.\nInvalid: <!--->.\nInvalid: <!--alpha<!--bravo-->.\nInvalid: <!--charlie<!--->.\n"
+            "raw": "\n\nValid: <!--My favourite operators are > and <!-->\n\nInvalid: <!-->.\nInvalid: <!--->.\nInvalid: <!--alpha<!--bravo-->.\nInvalid: <!--charlie<!--->.\n"
         }
     ],
     "data": {

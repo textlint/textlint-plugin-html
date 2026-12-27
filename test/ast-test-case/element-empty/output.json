@@ -17,15 +17,15 @@
                             "column": 0
                         },
                         "end": {
-                            "line": 2,
+                            "line": 1,
                             "column": 0
                         }
                     },
                     "range": [
                         0,
-                        14
+                        0
                     ],
-                    "raw": "<span></span>\n"
+                    "raw": ""
                 },
                 {
                     "type": "body",

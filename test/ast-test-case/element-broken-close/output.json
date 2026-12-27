@@ -17,15 +17,15 @@
                             "column": 0
                         },
                         "end": {
-                            "line": 2,
+                            "line": 1,
                             "column": 0
                         }
                     },
                     "range": [
                         0,
-                        8
+                        0
                     ],
-                    "raw": "foo<bar\n"
+                    "raw": ""
                 },
                 {
                     "type": "body",
@@ -42,9 +42,9 @@
                                     "offset": 0
                                 },
                                 "end": {
-                                    "line": 2,
-                                    "column": 1,
-                                    "offset": 8
+                                    "line": 1,
+                                    "column": 4,
+                                    "offset": 3
                                 }
                             },
                             "loc": {
@@ -53,15 +53,15 @@
                                     "column": 0
                                 },
                                 "end": {
-                                    "line": 2,
-                                    "column": 0
+                                    "line": 1,
+                                    "column": 3
                                 }
                             },
                             "range": [
                                 0,
-                                8
+                                3
                             ],
-                            "raw": "foo<bar\n"
+                            "raw": "foo"
                         }
                     ],
                     "loc": {
@@ -70,15 +70,15 @@
                             "column": 0
                         },
                         "end": {
-                            "line": 2,
-                            "column": 0
+                            "line": 1,
+                            "column": 3
                         }
                     },
                     "range": [
                         0,
-                        8
+                        3
                     ],
-                    "raw": "foo<bar\n"
+                    "raw": "foo"
                 }
             ],
             "loc": {
@@ -87,15 +87,15 @@
                     "column": 0
                 },
                 "end": {
-                    "line": 2,
-                    "column": 0
+                    "line": 1,
+                    "column": 3
                 }
             },
             "range": [
                 0,
-                8
+                3
             ],
-            "raw": "foo<bar\n"
+            "raw": "foo"
         }
     ],
     "data": {

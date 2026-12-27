@@ -17,15 +17,15 @@
                             "column": 0
                         },
                         "end": {
-                            "line": 2,
+                            "line": 1,
                             "column": 0
                         }
                     },
                     "range": [
                         0,
-                        17
+                        0
                     ],
-                    "raw": "<a><b><b><p></a>\n"
+                    "raw": ""
                 },
                 {
                     "type": "body",
@@ -113,8 +113,8 @@
                                 },
                                 "end": {
                                     "line": 1,
-                                    "column": 10,
-                                    "offset": 9
+                                    "column": 17,
+                                    "offset": 16
                                 }
                             },
                             "loc": {
@@ -124,14 +124,14 @@
                                 },
                                 "end": {
                                     "line": 1,
-                                    "column": 9
+                                    "column": 16
                                 }
                             },
                             "range": [
                                 0,
-                                9
+                                16
                             ],
-                            "raw": "<a><b><b>"
+                            "raw": "<a><b><b><p></a>"
                         },
                         {
                             "type": "b",
@@ -159,15 +159,15 @@
                                                             "column": 9
                                                         },
                                                         "end": {
-                                                            "line": 2,
-                                                            "column": 0
+                                                            "line": 1,
+                                                            "column": 9
                                                         }
                                                     },
                                                     "range": [
                                                         9,
-                                                        17
+                                                        9
                                                     ],
-                                                    "raw": "<p></a>\n"
+                                                    "raw": ""
                                                 },
                                                 {
                                                     "type": "Str",
@@ -233,7 +233,7 @@
                                     "loc": {
                                         "start": {
                                             "line": 1,
-                                            "column": 0
+                                            "column": 9
                                         },
                                         "end": {
                                             "line": 2,
@@ -241,16 +241,16 @@
                                         }
                                     },
                                     "range": [
-                                        0,
+                                        9,
                                         17
                                     ],
-                                    "raw": "<a><b><b><p></a>\n"
+                                    "raw": "<p></a>\n"
                                 }
                             ],
                             "loc": {
                                 "start": {
                                     "line": 1,
-                                    "column": 0
+                                    "column": 9
                                 },
                                 "end": {
                                     "line": 2,
@@ -258,10 +258,10 @@
                                 }
                             },
                             "range": [
-                                0,
+                                9,
                                 17
                             ],
-                            "raw": "<a><b><b><p></a>\n"
+                            "raw": "<p></a>\n"
                         }
                     ],
                     "loc": {

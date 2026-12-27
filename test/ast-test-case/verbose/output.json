@@ -17,15 +17,15 @@
                             "column": 0
                         },
                         "end": {
-                            "line": 5,
+                            "line": 1,
                             "column": 0
                         }
                     },
                     "range": [
                         0,
-                        40
+                        0
                     ],
-                    "raw": "<img src=\"#\" src>\n<p>\n<div></div>\n</br>\n"
+                    "raw": ""
                 },
                 {
                     "type": "body",
@@ -235,19 +235,19 @@
                             "children": [],
                             "loc": {
                                 "start": {
-                                    "line": 1,
+                                    "line": 4,
                                     "column": 0
                                 },
                                 "end": {
-                                    "line": 5,
+                                    "line": 4,
                                     "column": 0
                                 }
                             },
                             "range": [
-                                0,
-                                40
+                                34,
+                                34
                             ],
-                            "raw": "<img src=\"#\" src>\n<p>\n<div></div>\n</br>\n"
+                            "raw": ""
                         },
                         {
                             "type": "Str",

@@ -17,15 +17,15 @@
                             "column": 0
                         },
                         "end": {
-                            "line": 4,
+                            "line": 1,
                             "column": 0
                         }
                     },
                     "range": [
                         0,
-                        70
+                        0
                     ],
-                    "raw": "<html>\n<body id=\"a\" title=\"b\" class=\"c\">\n<body class=\"d\" onclick=\"e\">\n"
+                    "raw": ""
                 },
                 {
                     "type": "body",
