@@ -25,7 +25,7 @@ import type {
 } from "@textlint/ast-node-types";
 import { unified } from 'unified'
 import rehypeParse from 'rehype-parse'
-import traverse, { TraverseContext } from "neotraverse";
+import { forEach, type TraverseContext } from "neotraverse";
 import { StructuredSource } from "structured-source";
 import type { Element, RootContent } from "hast";
 import { nodeTypes, tagNameToType } from "./mapping.js";
@@ -70,6 +70,34 @@ function mapNodeType(node: RootContent, parent: TraverseContext | undefined) {
     return node.type;
 }
 
+type TxtNodeFromHtml = TxtBlockQuoteNode |
+    TxtBreakNode |
+    TxtCodeBlockNode |
+    TxtCommentNode |
+    TxtDeleteNode |
+    TxtDocumentNode |
+    TxtEmphasisNode |
+    TxtHeaderNode |
+    TxtHorizontalRuleNode |
+    TxtHtmlNode |
+    TxtImageNode |
+    TxtLinkNode |
+    TxtListItemNode |
+    TxtListNode |
+    TxtParagraphNode |
+    TxtCodeNode |
+    TxtStrNode |
+    TxtStrongNode |
+    TxtTableNode |
+    TxtTableRowNode |
+    TxtTableCellNode;
+// A hast node is converted to a TxtNode in place.
+// The node is still writable, and keeps `tagName` and `properties` of the hast element.
+type ConvertingNode<T> = T extends TxtNodeFromHtml
+    ? { -readonly [K in keyof T]: T[K] } & { tagName: string; properties: Record<string, any> }
+    : never;
+type MappedNode = ConvertingNode<TxtNodeFromHtml>;
+
 export type ParseOptions = {
     debug: boolean;
 }
@@ -79,7 +107,6 @@ export function parse(html: string, options?: ParseOptions) {
     const parseHtml = unified().use(rehypeParse)
     const ast = parseHtml.parse(html);
     const src = new StructuredSource(html);
-    const tr = traverse(ast);
     const getNearParentWithPosition = (context: TraverseContext): Element | undefined => {
         if ("position" in context.node) {
             return context.node;
@@ -89,7 +116,7 @@ export function parse(html: string, options?: ParseOptions) {
         }
         return;
     }
-    tr.forEach(function (node) {
+    forEach(ast, (context, node) => {
         if (typeof node === "object" && !Array.isArray(node)) {
             // it is not leaf node
             if (!("type" in node)) {
@@ -104,15 +131,15 @@ export function parse(html: string, options?: ParseOptions) {
             // avoid conflict <input type="text" />
             // AST node has type and position
             if (node.type === "element" && node.tagName === "code") {
-                const inPre = this.parents.some(ancestor => ancestor.node?.tagName === "pre");
+                const inPre = context.parents.some(ancestor => ancestor.node?.tagName === "pre");
                 node.type = inPre ? "CodeBlock" : tagNameToType.code;
                 // Code nodes are leaves. Keep highlighted text in value and skip the HTML subtree.
                 node.value = node.children.map(getTextContent).join("");
                 delete node.children;
-                this.block();
+                context.block();
             } else if (node.type) {
                 // case: element => Html or ...
-                node.type = mapNodeType(node, this.parent);
+                node.type = mapNodeType(node, context.parent);
             } else {
                 // We can not use "Html" type because some rule ignore node under the "Html" node.
                 // So, We use "unknown" type instead of "Html".
@@ -132,8 +159,8 @@ export function parse(html: string, options?: ParseOptions) {
                 node.loc = positionCompensated;
                 node.range = range;
                 node.raw = html.slice(range[0], range[1]);
-            } else if (this.parent?.node) {
-                const parentNode = getNearParentWithPosition(this.parent);
+            } else if (context.parent?.node) {
+                const parentNode = getNearParentWithPosition(context.parent);
                 if (!parentNode) {
                     return;
                 }
@@ -154,27 +181,7 @@ export function parse(html: string, options?: ParseOptions) {
             }
             // === properties ===
             // map `url` to Link node
-            const txtNode = node as TxtBlockQuoteNode |
-                TxtBreakNode |
-                TxtCodeBlockNode |
-                TxtCommentNode |
-                TxtDeleteNode |
-                TxtDocumentNode |
-                TxtEmphasisNode |
-                TxtHeaderNode |
-                TxtHorizontalRuleNode |
-                TxtHtmlNode |
-                TxtImageNode |
-                TxtLinkNode |
-                TxtListItemNode |
-                TxtListNode |
-                TxtParagraphNode |
-                TxtCodeNode |
-                TxtStrNode |
-                TxtStrongNode |
-                TxtTableNode |
-                TxtTableRowNode |
-                TxtTableCellNode;
+            const txtNode = node as MappedNode;
             if (txtNode.type === "Link") {
                 if (txtNode.properties.href !== undefined) txtNode.url = txtNode.properties.href;
                 if (txtNode.properties.title !== undefined) txtNode.title = txtNode.properties.title;

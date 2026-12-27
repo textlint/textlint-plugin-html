@@ -48,26 +48,24 @@
     "watch": "tsc --build --watch"
   },
   "dependencies": {
-    "@textlint/ast-node-types": "^13.0.5",
-    "neotraverse": "^0.6.15",
+    "@textlint/ast-node-types": "^16.2.2",
+    "neotraverse": "^1.0.2",
     "rehype-parse": "^8.0.4",
     "structured-source": "^4.0.0",
     "unified": "^10.1.2"
   },
   "devDependencies": {
-    "@textlint/ast-tester": "^13.0.5",
-    "@textlint/kernel": "^13.0.5",
-    "@textlint/module-interop": "^13.0.5",
-    "@textlint/types": "^13.0.5",
-    "@types/glob": "^8.0.1",
-    "@types/mocha": "^10.0.1",
-    "@types/node": "^18.11.18",
-    "glob": "^8.1.0",
-    "mocha": "^10.2.0",
-    "textlint": "^13.0.5",
+    "@textlint/ast-tester": "^15.8.0",
+    "@textlint/kernel": "^16.2.2",
+    "@textlint/module-interop": "^16.2.2",
+    "@textlint/types": "^16.2.2",
+    "@types/mocha": "^10.0.10",
+    "@types/node": "^22.20.8",
+    "mocha": "^12.0.3",
+    "textlint": "^16.2.2",
     "textlint-rule-no-todo": "^2.0.0",
-    "ts-node": "^10.9.1",
-    "typescript": "^4.9.4"
+    "ts-node": "^10.9.2",
+    "typescript": "^5.9.3"
   },
   "packageManager": "yarn@1.22.19",
   "email": "azuciao@gmail.com"
