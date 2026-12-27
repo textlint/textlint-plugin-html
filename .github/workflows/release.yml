@@ -8,9 +8,12 @@ on:
     types:
       - closed
 
-# A release waits for the running release, and is not cancelled
+# A release waits for the running release, and is not cancelled.
+# Every closed pull request starts this workflow, so without `queue: max`
+# a closed pull request replaces a release that is waiting.
 concurrency:
   group: ${{ github.workflow }}
+  queue: max
   cancel-in-progress: false
 
 jobs:
