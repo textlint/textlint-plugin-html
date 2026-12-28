@@ -1,0 +1,20 @@
+[
+    {
+        "ruleId": "ja-technical-writing/no-exclamation-question-mark",
+        "message": "Disallow to use \"？\".",
+        "loc": {
+            "start": {
+                "line": 1897,
+                "column": 169
+            },
+            "end": {
+                "line": 1897,
+                "column": 170
+            }
+        },
+        "range": [
+            51027,
+            51028
+        ]
+    }
+]

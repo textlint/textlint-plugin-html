@@ -1,0 +1,110 @@
+[
+    {
+        "ruleId": "ja-technical-writing/sentence-length",
+        "message": "Line 200 sentence length(102) exceeds the maximum sentence length of 100.\nOver 2 characters.",
+        "loc": {
+            "start": {
+                "line": 200,
+                "column": 4
+            },
+            "end": {
+                "line": 200,
+                "column": 132
+            }
+        },
+        "range": [
+            9294,
+            9422
+        ]
+    },
+    {
+        "ruleId": "ja-technical-writing/sentence-length",
+        "message": "Line 209 sentence length(122) exceeds the maximum sentence length of 100.\nOver 22 characters.",
+        "loc": {
+            "start": {
+                "line": 209,
+                "column": 4
+            },
+            "end": {
+                "line": 209,
+                "column": 217
+            }
+        },
+        "range": [
+            9629,
+            9842
+        ]
+    },
+    {
+        "ruleId": "ja-technical-writing/no-exclamation-question-mark",
+        "message": "Disallow to use \"?\".",
+        "loc": {
+            "start": {
+                "line": 331,
+                "column": 99
+            },
+            "end": {
+                "line": 331,
+                "column": 100
+            }
+        },
+        "range": [
+            16152,
+            16153
+        ]
+    },
+    {
+        "ruleId": "ja-technical-writing/no-exclamation-question-mark",
+        "message": "Disallow to use \"?\".",
+        "loc": {
+            "start": {
+                "line": 340,
+                "column": 118
+            },
+            "end": {
+                "line": 340,
+                "column": 119
+            }
+        },
+        "range": [
+            16755,
+            16756
+        ]
+    },
+    {
+        "ruleId": "ja-technical-writing/no-doubled-joshi",
+        "message": "一文に二回以上利用されている助詞 \"に\" がみつかりました。\n\n次の助詞が連続しているため、文を読みにくくしています。\n\n- \"に\"\n- \"に\"\n\n同じ助詞を連続して利用しない、文の中で順番を入れ替える、文を分割するなどを検討してください。\n",
+        "loc": {
+            "start": {
+                "line": 356,
+                "column": 39
+            },
+            "end": {
+                "line": 356,
+                "column": 40
+            }
+        },
+        "range": [
+            18027,
+            18028
+        ]
+    },
+    {
+        "ruleId": "ja-technical-writing/no-dropping-the-ra",
+        "message": "ら抜き言葉を使用しています。",
+        "loc": {
+            "start": {
+                "line": 367,
+                "column": 20
+            },
+            "end": {
+                "line": 367,
+                "column": 21
+            }
+        },
+        "range": [
+            18618,
+            18619
+        ]
+    }
+]
