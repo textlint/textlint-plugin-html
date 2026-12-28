@@ -12,6 +12,6 @@
   "devDependencies": {
     "textlint": "^16.2.2",
     "textlint-rule-preset-ja-technical-writing": "^7.0.0",
-    "textlint-plugin-html": "link:../"
+    "textlint-plugin-html": "workspace:*"
   }
 }

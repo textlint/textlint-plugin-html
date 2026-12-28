@@ -59,6 +59,10 @@ jobs:
         env:
           VERSION: ${{ steps.package.outputs.version }}
 
+      - name: Setup pnpm
+        if: steps.tag-check.outputs.exists == 'false'
+        uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+
       - name: Setup Node.js
         if: steps.tag-check.outputs.exists == 'false'
         uses: actions/setup-node@53b83947a5a98c8d113130e565377fae1a50d02f # v6.3.0
@@ -71,12 +75,12 @@ jobs:
 
       - name: Install dependencies
         if: steps.tag-check.outputs.exists == 'false'
-        run: yarn install --frozen-lockfile --ignore-scripts
+        run: pnpm install --frozen-lockfile --ignore-scripts
 
       # Build module/ explicitly, because the install step does not run the scripts
       - name: Build
         if: steps.tag-check.outputs.exists == 'false'
-        run: yarn run build
+        run: pnpm run build
 
       # Stage the package on npm. A maintainer approves it with 2FA to publish it.
       # https://docs.npmjs.com/staged-publishing
