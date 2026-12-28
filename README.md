@@ -66,6 +66,17 @@ If you update snapshot, please run `pnpm run updateSnapshot`.
 2. pnpm run updateSnapshot
 3. check outputs
 
+### Example
+
+`example/` lints the HTML of actual websites with an actual rule preset, and compares the results with snapshots.
+It uses the built plugin.
+
+    pnpm run build
+    cd example
+    pnpm test
+
+If the results change as intended, run `pnpm run updateSnapshot` in `example/` and check the difference.
+
 ## Contributing
 
 1. Fork it!

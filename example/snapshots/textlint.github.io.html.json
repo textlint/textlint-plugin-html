@@ -1,0 +1,128 @@
+[
+    {
+        "ruleId": "ja-technical-writing/no-exclamation-question-mark",
+        "message": "Disallow to use \"!\".",
+        "loc": {
+            "start": {
+                "line": 79,
+                "column": 59
+            },
+            "end": {
+                "line": 79,
+                "column": 60
+            }
+        },
+        "range": [
+            9578,
+            9579
+        ]
+    },
+    {
+        "ruleId": "ja-technical-writing/sentence-length",
+        "message": "Line 86 sentence length(103) exceeds the maximum sentence length of 100.\nOver 3 characters.",
+        "loc": {
+            "start": {
+                "line": 86,
+                "column": 1
+            },
+            "end": {
+                "line": 86,
+                "column": 143
+            }
+        },
+        "range": [
+            10094,
+            10236
+        ]
+    },
+    {
+        "ruleId": "ja-technical-writing/sentence-length",
+        "message": "Line 117 sentence length(109) exceeds the maximum sentence length of 100.\nOver 9 characters.",
+        "loc": {
+            "start": {
+                "line": 117,
+                "column": 1
+            },
+            "end": {
+                "line": 117,
+                "column": 162
+            }
+        },
+        "range": [
+            12703,
+            12864
+        ]
+    },
+    {
+        "ruleId": "ja-technical-writing/no-exclamation-question-mark",
+        "message": "Disallow to use \"!\".",
+        "loc": {
+            "start": {
+                "line": 166,
+                "column": 36
+            },
+            "end": {
+                "line": 166,
+                "column": 37
+            }
+        },
+        "range": [
+            17585,
+            17586
+        ]
+    },
+    {
+        "ruleId": "ja-technical-writing/no-exclamation-question-mark",
+        "message": "Disallow to use \"!\".",
+        "loc": {
+            "start": {
+                "line": 279,
+                "column": 640
+            },
+            "end": {
+                "line": 279,
+                "column": 641
+            }
+        },
+        "range": [
+            28853,
+            28854
+        ]
+    },
+    {
+        "ruleId": "ja-technical-writing/no-exclamation-question-mark",
+        "message": "Disallow to use \"!\".",
+        "loc": {
+            "start": {
+                "line": 280,
+                "column": 34
+            },
+            "end": {
+                "line": 280,
+                "column": 35
+            }
+        },
+        "range": [
+            28893,
+            28894
+        ]
+    },
+    {
+        "ruleId": "ja-technical-writing/no-exclamation-question-mark",
+        "message": "Disallow to use \"!\".",
+        "loc": {
+            "start": {
+                "line": 281,
+                "column": 126
+            },
+            "end": {
+                "line": 281,
+                "column": 127
+            }
+        },
+        "range": [
+            29024,
+            29025
+        ]
+    }
+]
