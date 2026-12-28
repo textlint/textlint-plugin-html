@@ -216,6 +216,9 @@ importers:
       '@types/unist':
         specifier: ^3.0.3
         version: 3.0.3
+      fast-check:
+        specifier: ^5.0.1
+        version: 5.0.1
       textlint:
         specifier: ^16.2.2
         version: 16.2.2
@@ -909,6 +912,10 @@ packages:
   extend@3.0.2:
     resolution: {integrity: sha512-fjquC59cD7CyW6urNXK0FBufkZcoiGG80wTuPujX590cB5Ttln20E2UB4S/WARVqhXffZl2LNgS+gQdPIIim/g==}
 
+  fast-check@5.0.1:
+    resolution: {integrity: sha512-QhqzI5HwDBlYie0+RelgFvb/M8vadSaq23nAGsVU8KDYrVAog+2xMJ7OOLLhQEsCR4hjQ+UMSNMXaBBnKjZ7fA==}
+    engines: {node: '>=22.12.0'}
+
   fast-equals@4.0.3:
     resolution: {integrity: sha512-G3BSX9cfKttjr+2o1O22tYMLq0DPluZnYtq1rXumE1SpL/F/SLIfHx08WYQoWSIpeMYf8sRbJ8++71+v6Pnxfg==}
 
@@ -1489,6 +1496,9 @@ packages:
 
   property-information@7.2.0:
     resolution: {integrity: sha512-IAtzIB6sUiWaJYrX9smp3V46pBGbBeLFRGdh25kg1334VcBlD8HzhPeNIWQH9zhGmo2itIe25EHt9dQP7G5hmg==}
+
+  pure-rand@8.4.2:
+    resolution: {integrity: sha512-vvuOGgcuPJAirlHvuQw1TrOiw7ptaIXXmIbNuiNOY6lNGJJH49PQ1Kj4nd783nPdQhQdicgOjVI2yI/9BD6/Ng==}
 
   qified@0.13.4:
     resolution: {integrity: sha512-LaDq8WI96p84Ep/TLtUevOKqrf5SNG1F/tGWIqNvWXpJVUoxED4BFYEs0aPxqDGTkHhp8flRhVzIEiO7F9GOPA==}
@@ -2629,6 +2639,10 @@ snapshots:
 
   extend@3.0.2: {}
 
+  fast-check@5.0.1:
+    dependencies:
+      pure-rand: 8.4.2
+
   fast-equals@4.0.3: {}
 
   fast-levenshtein@2.0.6: {}
@@ -3276,6 +3290,8 @@ snapshots:
       xtend: 4.0.2
 
   property-information@7.2.0: {}
+
+  pure-rand@8.4.2: {}
 
   qified@0.13.4:
     dependencies:

@@ -3,13 +3,14 @@ import type { TxtHeaderNode, TxtParentNode } from "@textlint/ast-node-types";
 import { unified } from "unified";
 import rehypeParse from "rehype-parse";
 import type { Element, Root, RootContent } from "hast";
-import type { Point } from "unist";
 import { nodeTypes, tagNameToType } from "./mapping.js";
 
 type HastNode = Root | RootContent;
-type Span = { start: Point; end: Point };
+// The offsets in the source
+type Span = { start: number; end: number };
 type Context = {
     html: string;
+    lineStarts: number[];
     isDebug: boolean;
 };
 type Ancestors = {
@@ -86,15 +87,15 @@ function getTxtProperties(type: string, { tagName, properties }: Element): Recor
  *   Its span is the span of its children. It is empty if there are no children.
  * - The text after `</body>` is a child of `<body>`, but it is outside of the position of `<body>`.
  */
-function convertNode(node: HastNode, ancestors: Ancestors, previousEnd: Point, context: Context): Span {
+function convertNode(node: HastNode, ancestors: Ancestors, previousEnd: number, context: Context): Span {
     const type = mapNodeType(node, ancestors);
     const txtProperties = node.type === "element" ? getTxtProperties(type, node) : {};
     const isCode = node.type === "element" && node.tagName === "code";
     // Code nodes are leaves. Keep highlighted text in value and skip the HTML subtree.
     const codeValue = isCode ? getTextContent(node) : undefined;
 
-    let start = node.position?.start;
-    let end = node.position?.end;
+    let start = node.position?.start.offset;
+    let end = node.position?.end.offset;
     const tagName = node.type === "element" ? node.tagName : undefined;
     const childAncestors = {
         inRawText: tagName === "script" || tagName === "style",
@@ -105,12 +106,8 @@ function convertNode(node: HastNode, ancestors: Ancestors, previousEnd: Point, c
         for (const child of node.children) {
             const childSpan = convertNode(child, childAncestors, cursor, context);
             cursor = childSpan.end;
-            if (!start || childSpan.start.offset! < start.offset!) {
-                start = childSpan.start;
-            }
-            if (!end || childSpan.end.offset! > end.offset!) {
-                end = childSpan.end;
-            }
+            start = Math.min(start ?? childSpan.start, childSpan.start);
+            end = Math.max(end ?? childSpan.end, childSpan.end);
         }
     }
     if ("content" in node && node.content) {
@@ -122,32 +119,57 @@ function convertNode(node: HastNode, ancestors: Ancestors, previousEnd: Point, c
     if (context.isDebug) {
         Object.defineProperty(node, "_debug_type", { value: node.type });
     }
+    if (node.type === "element" && "type" in node.properties) {
+        // textlint visits every enumerable object that has `type` as a node.
+        // `properties` of `<input type="text">` is not a node.
+        Object.defineProperty(node, "properties", { enumerable: false });
+    }
     if (isCode) {
         delete (node as Partial<Element>).children;
         Object.assign(node, { value: codeValue });
     }
-    Object.assign(node, { type, ...toTxtPosition(span, context.html), ...txtProperties });
+    Object.assign(node, { type, ...toTxtPosition(span, context), ...txtProperties });
     return span;
 }
 
 /**
- * The line of TxtNode starts with 1, and the column starts with 0.
- * The line and the column of hast start with 1.
+ * Get the offset of the start of each line.
+ * A line ends with LF, CR, or CRLF.
  */
-function toTxtPosition({ start, end }: Span, html: string) {
-    return {
-        loc: {
-            start: { line: start.line, column: start.column - 1 },
-            end: { line: end.line, column: end.column - 1 }
-        },
-        range: [start.offset!, end.offset!],
-        raw: html.slice(start.offset!, end.offset!)
-    };
+function getLineStarts(html: string): number[] {
+    return [0, ...Array.from(html.matchAll(/\r\n|[\r\n]/g), match => match.index + match[0].length)];
 }
 
-function getEndPoint(html: string): Point {
-    const lines = html.split(/\r\n|[\r\n]/);
-    return { line: lines.length, column: lines[lines.length - 1].length + 1, offset: html.length };
+/**
+ * The line starts with 1, and the column starts with 0.
+ */
+function toLineAndColumn(offset: number, lineStarts: number[]) {
+    // Find the last line that starts at or before the offset
+    let low = 0;
+    let high = lineStarts.length - 1;
+    while (low < high) {
+        const middle = Math.ceil((low + high) / 2);
+        if (lineStarts[middle] <= offset) {
+            low = middle;
+        } else {
+            high = middle - 1;
+        }
+    }
+    return { line: low + 1, column: offset - lineStarts[low] };
+}
+
+/**
+ * `line` and `column` of the parser are not used, because they are wrong after some texts such as `&\n`.
+ */
+function toTxtPosition({ start, end }: Span, { html, lineStarts }: Context) {
+    return {
+        loc: {
+            start: toLineAndColumn(start, lineStarts),
+            end: toLineAndColumn(end, lineStarts)
+        },
+        range: [start, end],
+        raw: html.slice(start, end)
+    };
 }
 
 export type ParseOptions = {
@@ -157,9 +179,9 @@ export type ParseOptions = {
 export function parse(html: string, options?: ParseOptions) {
     const isDebug = process.env.DEBUG?.startsWith("textlint:html") ?? options?.debug ?? false;
     const root = htmlParser.parse(html);
-    const start = { line: 1, column: 1, offset: 0 };
-    convertNode(root, { inRawText: false, inPre: false }, start, { html, isDebug });
+    const context = { html, lineStarts: getLineStarts(html), isDebug };
+    convertNode(root, { inRawText: false, inPre: false }, 0, context);
     // The root is the whole source.
     // The parser does not give a position to the root if the document has only whitespace.
-    return Object.assign(root as unknown as TxtParentNode, toTxtPosition({ start, end: getEndPoint(html) }, html));
+    return Object.assign(root as unknown as TxtParentNode, toTxtPosition({ start: 0, end: html.length }, context));
 }
