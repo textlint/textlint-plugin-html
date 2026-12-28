@@ -5,6 +5,7 @@ import { describe, it } from "vitest";
 import HTMLPlugin from "../src/index.js"
 import { parse } from "../src/html-to-ast.js";
 import { tagNameToType } from "../src/mapping.js";
+import { ASTNodeTypes } from "@textlint/ast-node-types";
 import { test as testTxtAST } from "@textlint/ast-tester";
 import { TextlintKernel } from "@textlint/kernel"
 import path from "path";
@@ -39,20 +40,63 @@ describe("HTMLProcessor-test", function () {
         });
         it("should map type to TxtNode's type", function () {
             function createTag(tagName: string) {
+                // The parser ignores a row and a cell outside of a table
+                if (tagName === "tr") {
+                    return "<table><tbody><tr></tr></tbody></table>";
+                }
+                if (tagName === "th" || tagName === "td") {
+                    return `<table><tbody><tr><${tagName}></${tagName}></tr></tbody></table>`;
+                }
                 return `<${tagName}></${tagName}>`;
+            }
+
+            function findByTagName(node: any, tagName: string): any {
+                if (node.tagName === tagName) {
+                    return node;
+                }
+                for (const child of node.children ?? []) {
+                    const found = findByTagName(child, tagName);
+                    if (found) {
+                        return found;
+                    }
+                }
             }
 
             function testMap(typeMap: { [key: string]: string }) {
                 Object.keys(typeMap).forEach(tagName => {
                     const result = parse(`<!DOCTYPE html><html lang="en"><head><title>test</title></head><body>${createTag(tagName)}</body></html>`);
                     assert(result.type === "Document");
-                    const firstChild = getBodyNode(result).children[0];
+                    const node = findByTagName(getBodyNode(result), tagName);
                     const expectedType = typeMap[tagName];
-                    assert.strictEqual(firstChild.type, expectedType);
+                    assert.strictEqual(node.type, expectedType);
                 });
             }
 
             testMap(tagNameToType);
+        });
+        it("should map only to the node types of TxtAST", function () {
+            const nodeTypes = new Set<string>(Object.values(ASTNodeTypes));
+            Object.values(tagNameToType).forEach(type => {
+                assert(nodeTypes.has(type), `${type} is not a node type of TxtAST`);
+            });
+        });
+        it("should convert a table to Table, TableRow, and TableCell", function () {
+            const row = "<tr><td>a</td><td>b</td></tr>";
+            const ast = parse(`<table><thead><tr><th>A</th><th>B</th></tr></thead><tbody>${row}</tbody></table>`);
+            const [table] = getBodyNode(ast).children;
+            const [thead, tbody] = table.children;
+            const [headerRow] = thead.children;
+            const [bodyRow] = tbody.children;
+
+            assert.strictEqual(table.type, "Table");
+            assert.strictEqual(thead.type, "thead");
+            assert.strictEqual(tbody.type, "tbody");
+            assert.strictEqual(headerRow.type, "TableRow");
+            assert.deepStrictEqual(headerRow.children.map((node: any) => node.type), ["TableCell", "TableCell"]);
+            assert.strictEqual(bodyRow.type, "TableRow");
+            assert.strictEqual(bodyRow.raw, row);
+            assert.deepStrictEqual(bodyRow.children.map((node: any) => node.type), ["TableCell", "TableCell"]);
+            testTxtAST({ ...ast });
         });
         it("should collect highlighted inline code into a Code text node", function () {
             const raw = "<code><span>width</span> &lt; <!-- comment -->100</code>";
