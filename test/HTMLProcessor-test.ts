@@ -168,6 +168,11 @@ describe("HTMLProcessor-test", function () {
             const [input] = getBodyNode(parse(`<input type="text">`)).children;
             assert.deepStrictEqual(input.properties, { type: "text" });
         });
+        it("should count the line ending after an ampersand once", function () {
+            const [, paragraph] = getBodyNode(parse("a &\n<p>text</p>")).children;
+            assert.strictEqual(paragraph.raw, "<p>text</p>");
+            assert.deepStrictEqual(paragraph.loc.start, { line: 2, column: 0 });
+        });
         it("should not count U+2028 as a line ending", function () {
             const [, paragraph] = getBodyNode(parse("a\u2028b\n<p>text</p>")).children;
             assert.strictEqual(paragraph.raw, "<p>text</p>");
@@ -227,6 +232,22 @@ describe("HTMLProcessor-test", function () {
                     [blockPrefix.length, `CodeBlock: ${block}`],
                     [inlinePrefix.length, `Code: ${inline}`]
                 ]);
+            });
+            it("should not treat the attributes of an element as a node", async function () {
+                const code = "<code>text</code>";
+                const result = await new TextlintKernel().lintText(`<input type="Code"><script type="Code"></script>${code}`, {
+                    ext: ".html",
+                    plugins: [{ pluginId: "html", plugin: HTMLPlugin }],
+                    rules: [{
+                        ruleId: "report-code",
+                        rule: ({ Syntax, getSource, report, RuleError }) => ({
+                            [Syntax.Code](node) {
+                                report(node, new RuleError(getSource(node)));
+                            }
+                        })
+                    }]
+                });
+                assert.deepStrictEqual(result.messages.map(({ message }) => message), [code]);
             });
             it("should report error", async function () {
                 const textlint = new TextlintKernel()
