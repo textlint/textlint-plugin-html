@@ -3,7 +3,7 @@ import type { TxtHeaderNode, TxtParentNode } from "@textlint/ast-node-types";
 import { unified } from "unified";
 import rehypeParse from "rehype-parse";
 import type { Element, Root, RootContent } from "hast";
-import { nodeTypes, tagNameToType } from "./mapping.js";
+import { blockTagNames, nodeTypes, tagNameToType, type TagNames } from "./mapping.js";
 
 type HastNode = Root | RootContent;
 // The offsets in the source
@@ -12,6 +12,7 @@ type Context = {
     html: string;
     lineStarts: number[];
     isDebug: boolean;
+    tagNames: TagNames;
 };
 type Ancestors = {
     // The node is a child of `<script>` or `<style>`
@@ -32,11 +33,41 @@ function getTextContent(node: Element["children"][number]): string {
     return "";
 }
 
-function mapNodeType(node: HastNode, { inRawText, inPre }: Ancestors): string {
+function hasOwnText(element: Element): boolean {
+    return element.children.some(child => child.type === "text" && child.value.trim() !== "");
+}
+
+function hasBlockElement(element: Element): boolean {
+    return element.children.some(child => {
+        return child.type === "element" && (blockTagNames.has(child.tagName) || hasBlockElement(child));
+    });
+}
+
+/**
+ * Get the type that the `tagNames` option gives to the element
+ */
+function getCustomType(element: Element, tagNames: TagNames) {
+    if (!Object.hasOwn(tagNames, element.tagName)) {
+        return;
+    }
+    const customType = tagNames[element.tagName];
+    // A layout element such as `<div><div>text</div></div>` is not a paragraph, but the inner one is.
+    // A list of links or icons such as `<div><a>Edit</a> <a>History</a></div>` is not a paragraph either.
+    if (customType === "Paragraph" && (!hasOwnText(element) || hasBlockElement(element))) {
+        return;
+    }
+    return customType;
+}
+
+function mapNodeType(node: HastNode, { inRawText, inPre }: Ancestors, tagNames: TagNames): string {
     if (inRawText) {
         return "CodeBlock";
     }
     if (node.type === "element") {
+        const customType = getCustomType(node, tagNames);
+        if (customType) {
+            return customType;
+        }
         const { tagName } = node;
         if (tagName === "code") {
             return inPre ? "CodeBlock" : tagNameToType.code;
@@ -88,9 +119,9 @@ function getTxtProperties(type: string, { tagName, properties }: Element): Recor
  * - The text after `</body>` is a child of `<body>`, but it is outside of the position of `<body>`.
  */
 function convertNode(node: HastNode, ancestors: Ancestors, previousEnd: number, context: Context): Span {
-    const type = mapNodeType(node, ancestors);
+    const type = mapNodeType(node, ancestors, context.tagNames);
     const txtProperties = node.type === "element" ? getTxtProperties(type, node) : {};
-    const isCode = node.type === "element" && node.tagName === "code";
+    const isCode = node.type === "element" && (type === "Code" || type === "CodeBlock");
     // Code nodes are leaves. Keep highlighted text in value and skip the HTML subtree.
     const codeValue = isCode ? getTextContent(node) : undefined;
 
@@ -173,13 +204,14 @@ function toTxtPosition({ start, end }: Span, { html, lineStarts }: Context) {
 }
 
 export type ParseOptions = {
-    debug: boolean;
+    debug?: boolean;
+    tagNames?: TagNames;
 }
 
 export function parse(html: string, options?: ParseOptions) {
     const isDebug = process.env.DEBUG?.startsWith("textlint:html") ?? options?.debug ?? false;
     const root = htmlParser.parse(html);
-    const context = { html, lineStarts: getLineStarts(html), isDebug };
+    const context = { html, lineStarts: getLineStarts(html), isDebug, tagNames: options?.tagNames ?? {} };
     convertNode(root, { inRawText: false, inPre: false }, 0, context);
     // The root is the whole source.
     // The parser does not give a position to the root if the document has only whitespace.

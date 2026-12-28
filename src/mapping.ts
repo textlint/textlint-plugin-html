@@ -32,3 +32,34 @@ export const nodeTypes = {
     "comment": "Comment",
     'text': 'Str',
 } as const;
+
+/**
+ * The node types that the `tagNames` option accepts.
+ * The other types need the properties of a specific element, such as `depth` of `Header` and `url` of `Link`.
+ */
+export const customizableNodeTypes = [
+    "Paragraph",
+    "BlockQuote",
+    "List",
+    "ListItem",
+    "Table",
+    "TableRow",
+    "TableCell",
+    "Emphasis",
+    "Strong",
+    "Delete",
+    "Code",
+    "CodeBlock"
+] as const;
+export type CustomizableNodeType = typeof customizableNodeTypes[number];
+export type TagNames = { [tagName: string]: CustomizableNodeType };
+
+/**
+ * The elements that separate text into blocks.
+ * An element that has one of them is a container, not a paragraph.
+ */
+export const blockTagNames: ReadonlySet<string> = new Set([
+    "address", "article", "aside", "blockquote", "center", "details", "dialog", "dd", "div", "dl", "dt",
+    "fieldset", "figcaption", "figure", "footer", "form", "h1", "h2", "h3", "h4", "h5", "h6", "header",
+    "hgroup", "hr", "li", "main", "menu", "nav", "ol", "p", "pre", "search", "section", "summary", "table", "ul"
+]);

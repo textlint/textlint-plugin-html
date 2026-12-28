@@ -308,6 +308,66 @@ describe("HTMLProcessor-test", function () {
                 return Promise.all(promises);
             });
         });
+        describe("when tagNames option is specified", function () {
+            const lintParagraphs = async (source: string, tagNames?: object) => {
+                const result = await new TextlintKernel().lintText(source, {
+                    ext: ".html",
+                    plugins: [{ pluginId: "html", plugin: HTMLPlugin, options: { tagNames } }],
+                    rules: [{
+                        ruleId: "report-paragraph",
+                        rule: ({ Syntax, getSource, report, RuleError }) => ({
+                            [Syntax.Paragraph](node) {
+                                report(node, new RuleError(getSource(node)));
+                            }
+                        })
+                    }]
+                });
+                return result.messages.map(({ message }) => message);
+            };
+            it("should treat only the elements with their own text and without a block as Paragraph", async function () {
+                const text = "<div>a <b>b</b> c</div>";
+                const source = `<div id="layout">${text}<div><p>d</p></div><div><a>e</a> <a>f</a></div></div>`;
+
+                assert.deepStrictEqual(await lintParagraphs(source), ["<p>d</p>"]);
+                assert.deepStrictEqual(await lintParagraphs(source, { div: "Paragraph" }), [text, "<p>d</p>"]);
+            });
+            it("should work with the extensions option", async function () {
+                const lint = async (ext: string) => {
+                    const result = await new TextlintKernel().lintText("<div>text</div>", {
+                        ext,
+                        plugins: [{
+                            pluginId: "html",
+                            plugin: HTMLPlugin,
+                            options: { extensions: [".custom"], tagNames: { div: "Paragraph" } }
+                        }],
+                        rules: [{
+                            ruleId: "report-paragraph",
+                            rule: ({ Syntax, getSource, report, RuleError }) => ({
+                                [Syntax.Paragraph](node) {
+                                    report(node, new RuleError(getSource(node)));
+                                }
+                            })
+                        }]
+                    });
+                    return result.messages.map(({ message }) => message);
+                };
+                assert.deepStrictEqual(await lint(".custom"), ["<div>text</div>"]);
+                assert.deepStrictEqual(await lint(".html"), ["<div>text</div>"]);
+            });
+            it("should override the default mapping", function () {
+                const [quote] = getBodyNode(parse("<q>text</q>", { tagNames: { q: "Emphasis" } })).children;
+                assert.strictEqual(quote.type, "Emphasis");
+            });
+            it("should collect the text of an element that is mapped to Code", function () {
+                const [kbd] = getBodyNode(parse("<kbd>Ctrl+<b>C</b></kbd>", { tagNames: { kbd: "Code" } })).children;
+                assert.strictEqual(kbd.type, "Code");
+                assert.strictEqual(kbd.value, "Ctrl+C");
+                assert(!("children" in kbd));
+            });
+            it("should throw an error for an unknown node type", function () {
+                assert.throws(() => new HTMLPlugin.Processor({ tagNames: { div: "paragraph" } }), /tagNames\["div"\]/);
+            });
+        });
         describe("when extensions option is specified", function () {
             it("should report error", async function () {
                 const textlint = new TextlintKernel()
