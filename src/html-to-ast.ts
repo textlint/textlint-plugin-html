@@ -23,12 +23,13 @@ type Ancestors = {
 
 const htmlParser = unified().use(rehypeParse).freeze();
 
-function getTextContent(node: Element["children"][number]): string {
+function getTextContent(node: RootContent): string {
     if (node.type === "text") {
         return node.value;
     }
     if (node.type === "element") {
-        return node.children.map(getTextContent).join("");
+        // The nodes in `<template>` are not in `children`
+        return [...node.children, ...(node.content?.children ?? [])].map(child => getTextContent(child)).join("");
     }
     return "";
 }
@@ -37,9 +38,17 @@ function hasOwnText(element: Element): boolean {
     return element.children.some(child => child.type === "text" && child.value.trim() !== "");
 }
 
-function isBlockElement({ tagName }: Element, tagNames: TagNames): boolean {
+function isBlockElement(element: Element, tagNames: TagNames): boolean {
+    const { tagName } = element;
+    if (blockTagNames.has(tagName)) {
+        return true;
+    }
     // `tagNames` can make a custom element a block
-    return blockTagNames.has(tagName) || (Object.hasOwn(tagNames, tagName) && !inlineNodeTypes.has(tagNames[tagName]));
+    if (!Object.hasOwn(tagNames, tagName) || inlineNodeTypes.has(tagNames[tagName])) {
+        return false;
+    }
+    // An element without its own text does not become a paragraph
+    return tagNames[tagName] !== "Paragraph" || hasOwnText(element);
 }
 
 function hasBlockElement(element: Element, tagNames: TagNames): boolean {
@@ -162,6 +171,7 @@ function convertNode(node: HastNode, ancestors: Ancestors, previousEnd: number, 
     }
     if (isCode) {
         delete (node as Partial<Element>).children;
+        delete (node as Partial<Element>).content;
         Object.assign(node, { value: codeValue });
     }
     Object.assign(node, { type, ...toTxtPosition(span, context), ...txtProperties });

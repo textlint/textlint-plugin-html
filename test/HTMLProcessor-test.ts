@@ -340,6 +340,19 @@ describe("HTMLProcessor-test", function () {
                 // <div> has a block, because <my-note> is a paragraph
                 assert.deepStrictEqual(await lintParagraphs(source, { "my-note": "Paragraph", div: "Paragraph" }), [note, note]);
             });
+            it("should not treat a child as a block if it does not become Paragraph", async function () {
+                const source = "<div>a <my-note><em>b</em></my-note></div>";
+                assert.deepStrictEqual(await lintParagraphs(source, { "my-note": "Paragraph", div: "Paragraph" }), [source]);
+            });
+            it("should collect the text of a template that is mapped to CodeBlock", function () {
+                const [template] = getBodyNode(parse("<body><template><p>a <b>b</b></p></template></body>", {
+                    tagNames: { template: "CodeBlock" }
+                })).children;
+                assert.strictEqual(template.type, "CodeBlock");
+                assert.strictEqual(template.value, "a b");
+                assert(!("children" in template));
+                assert(!("content" in template));
+            });
             it("should use the default mapping for an element that can not be Paragraph", function () {
                 const [text, blocks] = getBodyNode(parse("<blockquote>a</blockquote><blockquote><p>b</p></blockquote>", {
                     tagNames: { blockquote: "Paragraph" }
