@@ -5,12 +5,14 @@
     "moduleResolution": "NodeNext",
     "esModuleInterop": true,
     "newLine": "LF",
+    "rootDir": "./src/",
     "outDir": "./module/",
     "target": "ES2018",
     "sourceMap": true,
     "declaration": true,
     "declarationMap": true,
     "jsx": "preserve",
+    "types": ["node"],
     "lib": [
       "esnext",
       "dom"
