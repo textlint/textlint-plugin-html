@@ -52,7 +52,8 @@ For example, if you want to treat `.custom-ext` as html, put following config to
 ```
 
  - `tagNames`: `{ [tagName: string]: string }`
-    - Node types of HTML elements. It is merged into the default mapping
+    - Node types of HTML elements, including custom elements such as `my-note`. Write the tag names in lowercase
+    - A tag name in `tagNames` takes precedence over the default mapping. The other tag names keep the default mapping
 
 For example, a rule for paragraphs does not check the text written directly in `<div>`, because only `<p>` is a `Paragraph` by default.
 Put the following config to `.textlintrc` to check it:
@@ -71,6 +72,7 @@ Put the following config to `.textlintrc` to check it:
 
 An element is treated as `Paragraph` only if text is written directly in it, and it has no block element, such as `<div>`, `<p>`, or `<table>`, in it.
 In `<div><div>text</div></div>`, only the inner `<div>` is a `Paragraph`.
+The other elements keep the default mapping.
 
 Available types: `Paragraph`, `BlockQuote`, `List`, `ListItem`, `Table`, `TableRow`, `TableCell`, `Emphasis`, `Strong`, `Delete`, `Code`, and `CodeBlock`.
 For the types, see [TxtAST](https://textlint.org/docs/txtnode.html).

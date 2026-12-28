@@ -3,7 +3,7 @@ import type { TxtHeaderNode, TxtParentNode } from "@textlint/ast-node-types";
 import { unified } from "unified";
 import rehypeParse from "rehype-parse";
 import type { Element, Root, RootContent } from "hast";
-import { blockTagNames, nodeTypes, tagNameToType, type TagNames } from "./mapping.js";
+import { blockTagNames, inlineNodeTypes, nodeTypes, tagNameToType, type TagNames } from "./mapping.js";
 
 type HastNode = Root | RootContent;
 // The offsets in the source
@@ -37,9 +37,14 @@ function hasOwnText(element: Element): boolean {
     return element.children.some(child => child.type === "text" && child.value.trim() !== "");
 }
 
-function hasBlockElement(element: Element): boolean {
+function isBlockElement({ tagName }: Element, tagNames: TagNames): boolean {
+    // `tagNames` can make a custom element a block
+    return blockTagNames.has(tagName) || (Object.hasOwn(tagNames, tagName) && !inlineNodeTypes.has(tagNames[tagName]));
+}
+
+function hasBlockElement(element: Element, tagNames: TagNames): boolean {
     return element.children.some(child => {
-        return child.type === "element" && (blockTagNames.has(child.tagName) || hasBlockElement(child));
+        return child.type === "element" && (isBlockElement(child, tagNames) || hasBlockElement(child, tagNames));
     });
 }
 
@@ -53,7 +58,7 @@ function getCustomType(element: Element, tagNames: TagNames) {
     const customType = tagNames[element.tagName];
     // A layout element such as `<div><div>text</div></div>` is not a paragraph, but the inner one is.
     // A list of links or icons such as `<div><a>Edit</a> <a>History</a></div>` is not a paragraph either.
-    if (customType === "Paragraph" && (!hasOwnText(element) || hasBlockElement(element))) {
+    if (customType === "Paragraph" && (!hasOwnText(element) || hasBlockElement(element, tagNames))) {
         return;
     }
     return customType;

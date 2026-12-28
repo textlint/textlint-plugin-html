@@ -331,6 +331,22 @@ describe("HTMLProcessor-test", function () {
                 assert.deepStrictEqual(await lintParagraphs(source), ["<p>d</p>"]);
                 assert.deepStrictEqual(await lintParagraphs(source, { div: "Paragraph" }), [text, "<p>d</p>"]);
             });
+            it("should support custom elements", async function () {
+                const note = "<my-note>a <my-icon>b</my-icon></my-note>";
+                const source = `${note}<div>c ${note}</div>`;
+
+                assert.deepStrictEqual(await lintParagraphs(source), []);
+                assert.deepStrictEqual(await lintParagraphs(source, { "my-note": "Paragraph" }), [note, note]);
+                // <div> has a block, because <my-note> is a paragraph
+                assert.deepStrictEqual(await lintParagraphs(source, { "my-note": "Paragraph", div: "Paragraph" }), [note, note]);
+            });
+            it("should use the default mapping for an element that can not be Paragraph", function () {
+                const [text, blocks] = getBodyNode(parse("<blockquote>a</blockquote><blockquote><p>b</p></blockquote>", {
+                    tagNames: { blockquote: "Paragraph" }
+                })).children;
+                assert.strictEqual(text.type, "Paragraph");
+                assert.strictEqual(blocks.type, "BlockQuote");
+            });
             it("should work with the extensions option", async function () {
                 const lint = async (ext: string) => {
                     const result = await new TextlintKernel().lintText("<div>text</div>", {

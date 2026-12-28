@@ -55,6 +55,11 @@ export type CustomizableNodeType = typeof customizableNodeTypes[number];
 export type TagNames = { [tagName: string]: CustomizableNodeType };
 
 /**
+ * The node types that are inline in `customizableNodeTypes`. The others are blocks.
+ */
+export const inlineNodeTypes: ReadonlySet<string> = new Set(["Emphasis", "Strong", "Delete", "Code"]);
+
+/**
  * The elements that separate text into blocks.
  * An element that has one of them is a container, not a paragraph.
  */
