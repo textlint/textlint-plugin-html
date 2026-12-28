@@ -48,9 +48,7 @@
   },
   "dependencies": {
     "@textlint/ast-node-types": "^16.2.2",
-    "neotraverse": "^1.0.2",
     "rehype-parse": "^9.0.1",
-    "structured-source": "^4.0.0",
     "unified": "^11.0.5"
   },
   "devDependencies": {
