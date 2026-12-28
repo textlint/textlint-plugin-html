@@ -166,7 +166,7 @@
                                     "raw": "In quirksmode, the following table is in this paragraph:\n<table>!"
                                 },
                                 {
-                                    "type": "table",
+                                    "type": "Table",
                                     "tagName": "table",
                                     "properties": {},
                                     "children": [],

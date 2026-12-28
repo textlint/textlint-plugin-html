@@ -229,7 +229,7 @@
                             "raw": "\n"
                         },
                         {
-                            "type": "break",
+                            "type": "Break",
                             "tagName": "br",
                             "properties": {},
                             "children": [],
