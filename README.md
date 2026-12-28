@@ -53,16 +53,17 @@ For example, if you want to treat `.custom-ext` as html, put following config to
 
 ## Tests
 
-    npm test
+    pnpm install
+    pnpm test
 
 ## Development
 
-If you update snapshot, please run `npm run updateSnapshot`.
+If you update snapshot, please run `pnpm run updateSnapshot`.
 
 ### Add new test case
 
 1. add new fixture file to `test/ast-test-case/<test-case-name>/index.html`
-2. npm run updateSnapshot
+2. pnpm run updateSnapshot
 3. check outputs
 
 ## Contributing

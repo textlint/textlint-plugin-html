@@ -45,18 +45,18 @@
                     "loc": {
                         "start": {
                             "line": 1,
-                            "column": 0
+                            "column": 21
                         },
                         "end": {
-                            "line": 2,
-                            "column": 0
+                            "line": 1,
+                            "column": 21
                         }
                     },
                     "range": [
-                        0,
-                        22
+                        21,
+                        21
                     ],
-                    "raw": "<?xml version=\"1.0\"?>\n"
+                    "raw": ""
                 },
                 {
                     "type": "body",
@@ -66,35 +66,35 @@
                     "loc": {
                         "start": {
                             "line": 1,
-                            "column": 0
+                            "column": 21
                         },
                         "end": {
-                            "line": 2,
-                            "column": 0
+                            "line": 1,
+                            "column": 21
                         }
                     },
                     "range": [
-                        0,
-                        22
+                        21,
+                        21
                     ],
-                    "raw": "<?xml version=\"1.0\"?>\n"
+                    "raw": ""
                 }
             ],
             "loc": {
                 "start": {
                     "line": 1,
-                    "column": 0
+                    "column": 21
                 },
                 "end": {
-                    "line": 2,
-                    "column": 0
+                    "line": 1,
+                    "column": 21
                 }
             },
             "range": [
-                0,
-                22
+                21,
+                21
             ],
-            "raw": "<?xml version=\"1.0\"?>\n"
+            "raw": ""
         }
     ],
     "data": {

@@ -1,6 +1,7 @@
 // LICENSE : MIT
 "use strict";
 import assert from "assert";
+import { describe, it } from "vitest";
 import fs from "fs";
 import path from "path";
 import { test } from "@textlint/ast-tester";
@@ -12,7 +13,10 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const fixturesDir = path.join(__dirname, "ast-test-case");
 
-const dumpTreeView = (node: TxtParentNode, depth = 0) => {
+// parse() adds `_debug_type` when `debug` is true
+type DebugNode = TxtParentNode & { _debug_type?: string };
+
+const dumpTreeView = (node: DebugNode, depth = 0) => {
     let output = "";
     const indent = " ".repeat(depth * 2);
     if (!node.type) {
@@ -43,7 +47,7 @@ describe("Snapshot testing", () => {
     fs.readdirSync(fixturesDir)
         .map(caseName => {
             const normalizedTestName = caseName.replace(/-/g, " ");
-            it(`Test ${normalizedTestName}`, async function () {
+            it(`Test ${normalizedTestName}`, async ({ skip }) => {
                 const fixtureDir = path.join(fixturesDir, caseName);
                 const actualFilePath = path.join(fixtureDir, "index.html");
                 const actualContent = fs.readFileSync(actualFilePath, "utf-8");
@@ -57,7 +61,7 @@ describe("Snapshot testing", () => {
                 if (!fs.existsSync(expectedFilePath) || process.env.UPDATE_SNAPSHOT) {
                     fs.writeFileSync(expectedFilePath, JSON.stringify(actual, null, 4));
                     fs.writeFileSync(expectedOutputTreeFilePath, dumpTreeView(actual));
-                    this.skip(); // skip when updating snapshots
+                    skip(); // skip when updating snapshots
                     return;
                 }
                 assertUndefinedType(actual);
@@ -77,6 +81,6 @@ describe("html-to-ast-test", function () {
     it("should return AST that passed isTxtAST", function () {
         const fixture = fs.readFileSync(path.join(__dirname, "fixtures/wikipedia.html"), "utf-8");
         const AST = parse(fixture);
-        test(AST);
+        test({ ...AST });
     });
 });

@@ -5,16 +5,13 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "test": "textlint test/ -f pretty-error || exit 0"
+    "test": "textlint --rules-base-directory ./node_modules test/ -f pretty-error || test $? -eq 1"
   },
-  "workspaces": [
-    "../"
-  ],
   "author": "azu",
   "license": "MIT",
   "devDependencies": {
-    "textlint": "^13.0.5",
-    "textlint-rule-preset-ja-technical-writing": "^7.0.0",
-    "textlint-plugin-html": "^0.3.0"
+    "textlint": "^16.2.2",
+    "textlint-plugin-html": "workspace:*",
+    "textlint-rule-preset-ja-technical-writing": "^12.1.0"
   }
 }

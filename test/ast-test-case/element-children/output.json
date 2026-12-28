@@ -17,15 +17,15 @@
                             "column": 0
                         },
                         "end": {
-                            "line": 2,
+                            "line": 1,
                             "column": 0
                         }
                     },
                     "range": [
                         0,
-                        78
+                        0
                     ],
-                    "raw": "<div><strong>Strong</strong>, <em>emphasis</em>, and <code>code</code>.</div>\n"
+                    "raw": ""
                 },
                 {
                     "type": "body",
@@ -245,6 +245,7 @@
                                             "offset": 70
                                         }
                                     },
+                                    "value": "code",
                                     "loc": {
                                         "start": {
                                             "line": 1,
@@ -259,8 +260,7 @@
                                         53,
                                         70
                                     ],
-                                    "raw": "<code>code</code>",
-                                    "value": "code"
+                                    "raw": "<code>code</code>"
                                 },
                                 {
                                     "type": "Str",

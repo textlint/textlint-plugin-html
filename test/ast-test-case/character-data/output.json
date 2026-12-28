@@ -75,19 +75,19 @@
                     "children": [],
                     "loc": {
                         "start": {
-                            "line": 1,
-                            "column": 0
+                            "line": 10,
+                            "column": 16
                         },
                         "end": {
-                            "line": 22,
-                            "column": 0
+                            "line": 10,
+                            "column": 16
                         }
                     },
                     "range": [
-                        0,
-                        481
+                        272,
+                        272
                     ],
-                    "raw": "<!--\nCDATA in HTML is no longer allowed.\nIt will be parsed like a declaration (`<!content>`, just like\nthe doctype), which means `>`s will break out of them.\nThen, it’ll result in a comment.\n\nCDATA in foreign contet is allowed, but is also “garbled”.\n-->\n\n<![CDATA[<delta>Echo</delta>]]>\n\n<![CDATA[]]>\n\n<p>You can add a string to a number, but this stringifies the number:</p>\n<math>\n <ms><![CDATA[x<y]]></ms>\n <mo>+</mo>\n <mn>3</mn>\n <mo>=</mo>\n <ms><![CDATA[x>y3]]></ms>\n</math>\n"
+                    "raw": ""
                 },
                 {
                     "type": "body",
@@ -893,8 +893,8 @@
                     ],
                     "loc": {
                         "start": {
-                            "line": 1,
-                            "column": 0
+                            "line": 10,
+                            "column": 16
                         },
                         "end": {
                             "line": 22,
@@ -902,16 +902,16 @@
                         }
                     },
                     "range": [
-                        0,
+                        272,
                         481
                     ],
-                    "raw": "<!--\nCDATA in HTML is no longer allowed.\nIt will be parsed like a declaration (`<!content>`, just like\nthe doctype), which means `>`s will break out of them.\nThen, it’ll result in a comment.\n\nCDATA in foreign contet is allowed, but is also “garbled”.\n-->\n\n<![CDATA[<delta>Echo</delta>]]>\n\n<![CDATA[]]>\n\n<p>You can add a string to a number, but this stringifies the number:</p>\n<math>\n <ms><![CDATA[x<y]]></ms>\n <mo>+</mo>\n <mn>3</mn>\n <mo>=</mo>\n <ms><![CDATA[x>y3]]></ms>\n</math>\n"
+                    "raw": "Echo</delta>]]>\n\n<![CDATA[]]>\n\n<p>You can add a string to a number, but this stringifies the number:</p>\n<math>\n <ms><![CDATA[x<y]]></ms>\n <mo>+</mo>\n <mn>3</mn>\n <mo>=</mo>\n <ms><![CDATA[x>y3]]></ms>\n</math>\n"
                 }
             ],
             "loc": {
                 "start": {
-                    "line": 1,
-                    "column": 0
+                    "line": 10,
+                    "column": 16
                 },
                 "end": {
                     "line": 22,
@@ -919,10 +919,10 @@
                 }
             },
             "range": [
-                0,
+                272,
                 481
             ],
-            "raw": "<!--\nCDATA in HTML is no longer allowed.\nIt will be parsed like a declaration (`<!content>`, just like\nthe doctype), which means `>`s will break out of them.\nThen, it’ll result in a comment.\n\nCDATA in foreign contet is allowed, but is also “garbled”.\n-->\n\n<![CDATA[<delta>Echo</delta>]]>\n\n<![CDATA[]]>\n\n<p>You can add a string to a number, but this stringifies the number:</p>\n<math>\n <ms><![CDATA[x<y]]></ms>\n <mo>+</mo>\n <mn>3</mn>\n <mo>=</mo>\n <ms><![CDATA[x>y3]]></ms>\n</math>\n"
+            "raw": "Echo</delta>]]>\n\n<![CDATA[]]>\n\n<p>You can add a string to a number, but this stringifies the number:</p>\n<math>\n <ms><![CDATA[x<y]]></ms>\n <mo>+</mo>\n <mn>3</mn>\n <mo>=</mo>\n <ms><![CDATA[x>y3]]></ms>\n</math>\n"
         }
     ],
     "data": {

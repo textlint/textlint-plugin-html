@@ -41,34 +41,34 @@
   "scripts": {
     "build": "tsc --build",
     "clean": "tsc --build --clean",
-    "prepublishOnly": "npm run clean && npm run build",
-    "prepublish": "npm run --if-present build",
-    "test": "mocha",
-    "updateSnapshot": "UPDATE_SNAPSHOT=1 npm test",
+    "prepublishOnly": "pnpm run clean && pnpm run build",
+    "test": "tsc -p test && vitest run",
+    "updateSnapshot": "UPDATE_SNAPSHOT=1 vitest run",
     "watch": "tsc --build --watch"
   },
   "dependencies": {
-    "@textlint/ast-node-types": "^13.0.5",
-    "neotraverse": "^0.6.15",
-    "rehype-parse": "^8.0.4",
+    "@textlint/ast-node-types": "^16.2.2",
+    "neotraverse": "^1.0.2",
+    "rehype-parse": "^9.0.1",
     "structured-source": "^4.0.0",
-    "unified": "^10.1.2"
+    "unified": "^11.0.5"
   },
   "devDependencies": {
-    "@textlint/ast-tester": "^13.0.5",
-    "@textlint/kernel": "^13.0.5",
-    "@textlint/module-interop": "^13.0.5",
-    "@textlint/types": "^13.0.5",
-    "@types/glob": "^8.0.1",
-    "@types/mocha": "^10.0.1",
-    "@types/node": "^18.11.18",
-    "glob": "^8.1.0",
-    "mocha": "^10.2.0",
-    "textlint": "^13.0.5",
+    "@textlint/ast-tester": "^16.2.2",
+    "@textlint/kernel": "^16.2.2",
+    "@textlint/module-interop": "^16.2.2",
+    "@textlint/types": "^16.2.2",
+    "@types/hast": "^3.0.5",
+    "@types/node": "^22.20.8",
+    "@types/unist": "^3.0.3",
+    "textlint": "^16.2.2",
     "textlint-rule-no-todo": "^2.0.0",
-    "ts-node": "^10.9.1",
-    "typescript": "^4.9.4"
+    "typescript": "^7.1.2",
+    "vitest": "^5.1.2"
   },
-  "packageManager": "yarn@1.22.19",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "packageManager": "pnpm@12.31.0+sha512.90cdfee8c65ef9820815252693b0ca14d16bb15283fb5729d82b37dc33c46f69a0dc2539c0cca8a7f737a5a1e20a351d630611ce0809504f824daa7e36f4b9d0",
   "email": "azuciao@gmail.com"
 }

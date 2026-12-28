@@ -17,15 +17,15 @@
                             "column": 0
                         },
                         "end": {
-                            "line": 4,
+                            "line": 1,
                             "column": 0
                         }
                     },
                     "range": [
                         0,
-                        59
+                        0
                     ],
-                    "raw": "<foo>bar</foo>\n<foo>bar</foo bar>\n<foo>bar</foo bar=\"baz\">\n"
+                    "raw": ""
                 },
                 {
                     "type": "body",

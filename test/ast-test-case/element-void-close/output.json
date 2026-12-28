@@ -17,15 +17,15 @@
                             "column": 0
                         },
                         "end": {
-                            "line": 3,
+                            "line": 1,
                             "column": 0
                         }
                     },
                     "range": [
                         0,
-                        30
+                        0
                     ],
-                    "raw": "<br>text</br>\n<img>text</img>\n"
+                    "raw": ""
                 },
                 {
                     "type": "body",
@@ -104,18 +104,18 @@
                             "loc": {
                                 "start": {
                                     "line": 1,
-                                    "column": 0
+                                    "column": 8
                                 },
                                 "end": {
-                                    "line": 3,
-                                    "column": 0
+                                    "line": 1,
+                                    "column": 8
                                 }
                             },
                             "range": [
-                                0,
-                                30
+                                8,
+                                8
                             ],
-                            "raw": "<br>text</br>\n<img>text</img>\n"
+                            "raw": ""
                         },
                         {
                             "type": "Str",

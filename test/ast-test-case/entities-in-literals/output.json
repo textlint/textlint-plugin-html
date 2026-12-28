@@ -323,7 +323,7 @@
                     "children": [],
                     "loc": {
                         "start": {
-                            "line": 1,
+                            "line": 18,
                             "column": 0
                         },
                         "end": {
@@ -332,10 +332,10 @@
                         }
                     },
                     "range": [
-                        0,
+                        218,
                         218
                     ],
-                    "raw": "<script>\nif (12 > 13) {\n    console.log('foo');\n}\n</script>\n\n<script>\n  for (var index = -1, length = 2; index < length; index++) {\n    console.log(index);\n  }\n</script>\n\n<style>\nhtml > body {\n  color: red;\n}\n</style>\n"
+                    "raw": ""
                 }
             ],
             "loc": {

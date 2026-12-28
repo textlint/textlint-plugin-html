@@ -44,18 +44,18 @@
                     "loc": {
                         "start": {
                             "line": 1,
-                            "column": 0
+                            "column": 63
                         },
                         "end": {
-                            "line": 2,
-                            "column": 0
+                            "line": 1,
+                            "column": 63
                         }
                     },
                     "range": [
-                        0,
-                        64
+                        63,
+                        63
                     ],
-                    "raw": "<!DOCTYPE HTML PUBLIC \"-//W3C//DTD XHTML 1.0 Transitional//EN\">\n"
+                    "raw": ""
                 },
                 {
                     "type": "body",
@@ -65,35 +65,35 @@
                     "loc": {
                         "start": {
                             "line": 1,
-                            "column": 0
+                            "column": 63
                         },
                         "end": {
-                            "line": 2,
-                            "column": 0
+                            "line": 1,
+                            "column": 63
                         }
                     },
                     "range": [
-                        0,
-                        64
+                        63,
+                        63
                     ],
-                    "raw": "<!DOCTYPE HTML PUBLIC \"-//W3C//DTD XHTML 1.0 Transitional//EN\">\n"
+                    "raw": ""
                 }
             ],
             "loc": {
                 "start": {
                     "line": 1,
-                    "column": 0
+                    "column": 63
                 },
                 "end": {
-                    "line": 2,
-                    "column": 0
+                    "line": 1,
+                    "column": 63
                 }
             },
             "range": [
-                0,
-                64
+                63,
+                63
             ],
-            "raw": "<!DOCTYPE HTML PUBLIC \"-//W3C//DTD XHTML 1.0 Transitional//EN\">\n"
+            "raw": ""
         }
     ],
     "data": {

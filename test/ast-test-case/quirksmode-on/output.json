@@ -110,19 +110,19 @@
                     ],
                     "loc": {
                         "start": {
-                            "line": 1,
+                            "line": 2,
                             "column": 0
                         },
                         "end": {
-                            "line": 5,
+                            "line": 3,
                             "column": 0
                         }
                     },
                     "range": [
-                        0,
-                        110
+                        7,
+                        33
                     ],
-                    "raw": "<html>\n<title>Quirksmode</title>\n<p>In quirksmode, the following table is in this paragraph:\n<table>!</table>\n"
+                    "raw": "<title>Quirksmode</title>\n"
                 },
                 {
                     "type": "body",
@@ -261,7 +261,7 @@
                     ],
                     "loc": {
                         "start": {
-                            "line": 1,
+                            "line": 3,
                             "column": 0
                         },
                         "end": {
@@ -270,10 +270,10 @@
                         }
                     },
                     "range": [
-                        0,
+                        33,
                         110
                     ],
-                    "raw": "<html>\n<title>Quirksmode</title>\n<p>In quirksmode, the following table is in this paragraph:\n<table>!</table>\n"
+                    "raw": "<p>In quirksmode, the following table is in this paragraph:\n<table>!</table>\n"
                 }
             ],
             "position": {

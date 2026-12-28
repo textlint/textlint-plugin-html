@@ -75,19 +75,19 @@
                     "children": [],
                     "loc": {
                         "start": {
-                            "line": 1,
-                            "column": 0
+                            "line": 3,
+                            "column": 7
                         },
                         "end": {
-                            "line": 4,
-                            "column": 0
+                            "line": 3,
+                            "column": 7
                         }
                     },
                     "range": [
-                        0,
-                        34
+                        33,
+                        33
                     ],
-                    "raw": "<!--This is a comment-->\n\n<!---->\n"
+                    "raw": ""
                 },
                 {
                     "type": "body",
@@ -96,36 +96,36 @@
                     "children": [],
                     "loc": {
                         "start": {
-                            "line": 1,
-                            "column": 0
+                            "line": 3,
+                            "column": 7
                         },
                         "end": {
-                            "line": 4,
-                            "column": 0
+                            "line": 3,
+                            "column": 7
                         }
                     },
                     "range": [
-                        0,
-                        34
+                        33,
+                        33
                     ],
-                    "raw": "<!--This is a comment-->\n\n<!---->\n"
+                    "raw": ""
                 }
             ],
             "loc": {
                 "start": {
-                    "line": 1,
-                    "column": 0
+                    "line": 3,
+                    "column": 7
                 },
                 "end": {
-                    "line": 4,
-                    "column": 0
+                    "line": 3,
+                    "column": 7
                 }
             },
             "range": [
-                0,
-                34
+                33,
+                33
             ],
-            "raw": "<!--This is a comment-->\n\n<!---->\n"
+            "raw": ""
         }
     ],
     "data": {

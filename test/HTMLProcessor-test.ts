@@ -1,9 +1,11 @@
 // LICENSE : MIT
 "use strict";
 import assert from "assert";
+import { describe, it } from "vitest";
 import HTMLPlugin from "../src/index.js"
 import { parse } from "../src/html-to-ast.js";
 import { tagNameToType } from "../src/mapping.js";
+import { test as testTxtAST } from "@textlint/ast-tester";
 import { TextlintKernel } from "@textlint/kernel"
 import path from "path";
 import { moduleInterop } from "@textlint/module-interop";
@@ -89,9 +91,58 @@ describe("HTMLProcessor-test", function () {
             assert.strictEqual(text.type, "Str");
             assert.strictEqual(text.value, formattedText);
         });
+        it("should give an omitted tbody the range of its rows", function () {
+            const row = "<tr><td>cell</td></tr>";
+            const prefix = "<table>\n";
+            const ast = parse(`${prefix}${row}\n</table>`);
+            const [table] = getBodyNode(ast).children;
+            const [text, tbody] = table.children;
+
+            assert.deepStrictEqual(text.range, ["<table>".length, prefix.length]);
+            assert.strictEqual(tbody.type, "tbody");
+            assert.strictEqual(tbody.raw, `${row}\n`);
+            assert.deepStrictEqual(tbody.range, [prefix.length, prefix.length + row.length + 1]);
+            testTxtAST({ ...ast });
+        });
+        it("should include the text after the closing tag in the range of body", function () {
+            const ast = parse("<html><head></head><body><p>text</p></body>\n</html>\n");
+            const body = getBodyNode(ast);
+
+            assert.strictEqual(body.raw, "<body><p>text</p></body>\n</html>\n");
+            testTxtAST({ ...ast });
+        });
+        it("should give an empty range to an omitted element without children", function () {
+            const ast = parse("<!doctype html><p>text</p>");
+            const html = ast.children[1] as any;
+            const [head, body] = html.children;
+
+            assert.deepStrictEqual(head.range, [15, 15]);
+            assert.strictEqual(body.raw, "<p>text</p>");
+            testTxtAST({ ...ast });
+        });
+        it("should return a valid AST for an empty document", function () {
+            testTxtAST({ ...parse("") });
+        });
+        it("should give the range of the whole source to a document of whitespace", function () {
+            const source = " \n\t ";
+            const ast = parse(source);
+
+            assert.strictEqual(ast.raw, source);
+            assert.deepStrictEqual(ast.range, [0, source.length]);
+            assert.deepStrictEqual(ast.loc.end, { line: 2, column: 2 });
+            testTxtAST({ ...ast });
+        });
+        it("should give each node in a template its own range", function () {
+            const ast = parse("<body><template><p>one</p><p>two</p></template></body>");
+            const [template] = getBodyNode(ast).children;
+            const paragraphs = template.content.children;
+
+            assert.deepStrictEqual(paragraphs.map((node: any) => node.raw), ["<p>one</p>", "<p>two</p>"]);
+            assert.deepStrictEqual(paragraphs.map((node: any) => node.children[0].raw), ["one", "two"]);
+        });
     });
     describe("HTMLPlugin", function () {
-        context("when target file is a HTML", function () {
+        describe("when target file is a HTML", function () {
             it("should report block and inline code through their respective rule handlers", async function () {
                 const blockPrefix = "<pre>";
                 const block = "<code>height: auto;</code>";
@@ -145,7 +196,7 @@ describe("HTMLProcessor-test", function () {
                 });
             });
         });
-        context("support file extensions", function () {
+        describe("support file extensions", function () {
             it("support {.html, .htm}", async function () {
                 const textlint = new TextlintKernel()
                 const plugin = {
@@ -178,7 +229,7 @@ describe("HTMLProcessor-test", function () {
                 return Promise.all(promises);
             });
         });
-        context("when extensions option is specified", function () {
+        describe("when extensions option is specified", function () {
             it("should report error", async function () {
                 const textlint = new TextlintKernel()
                 const plugin = {

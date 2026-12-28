@@ -17,15 +17,15 @@
                             "column": 0
                         },
                         "end": {
-                            "line": 5,
+                            "line": 1,
                             "column": 0
                         }
                     },
                     "range": [
                         0,
-                        56
+                        0
                     ],
-                    "raw": "<a foo></a>\n<a Foo></a>\n<a FOO></a>\n<a foo Foo FOO></a>\n"
+                    "raw": ""
                 },
                 {
                     "type": "body",
