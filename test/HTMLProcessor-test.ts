@@ -164,6 +164,20 @@ describe("HTMLProcessor-test", function () {
             assert.strictEqual(body.raw, "<p>text</p>");
             testTxtAST({ ...ast });
         });
+        it("should keep the attributes of an element as they are", function () {
+            const [input] = getBodyNode(parse(`<input type="text">`)).children;
+            assert.deepStrictEqual(input.properties, { type: "text" });
+        });
+        it("should not count U+2028 as a line ending", function () {
+            const [, paragraph] = getBodyNode(parse("a\u2028b\n<p>text</p>")).children;
+            assert.strictEqual(paragraph.raw, "<p>text</p>");
+            assert.deepStrictEqual(paragraph.range, [4, 15]);
+            assert.deepStrictEqual(paragraph.loc.start, { line: 2, column: 0 });
+        });
+        it("should use the tag name as the type even if it is a property name of Object", function () {
+            const [element] = getBodyNode(parse("<constructor>text</constructor>")).children;
+            assert.strictEqual(element.type, "constructor");
+        });
         it("should return a valid AST for an empty document", function () {
             testTxtAST({ ...parse("") });
         });
